@@ -1,0 +1,30 @@
+{
+  "workflow_id": "loan_consultation",
+  "version": "1.0",
+  "display_name": "Loan Consultation & Requirement Gathering",
+  "trigger_intents": ["new_loan", "need_funds", "business_help"],
+  "entry_message": {
+    "hi": "Namaste! Main aapka loan salahkaar hoon. Bataiye, aapke business mein kya chal raha hai?",
+    "en": "Hello! I'm your loan advisor. Tell me what's going on in your business."
+  },
+  "phases": [
+    {
+      "id": "understand_need",
+      "policy_id": "understand_business_need",
+      "transitions": {
+        "completed": "recommend_product",
+        "escalate": "end",
+        "abandoned": "end"
+      }
+    },
+    {
+      "id": "recommend_product",
+      "policy_id": "product_recommendation",
+      "transitions": {
+        "accepted": "end",
+        "rejected": "end"
+      }
+    }
+  ],
+  "terminal_phases": ["end"]
+}

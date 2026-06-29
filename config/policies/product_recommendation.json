@@ -1,0 +1,32 @@
+{
+  "policy_id": "product_recommendation",
+  "version": "1.0",
+  "objective": "Present the recommended loan product to the user in simple language, explain why it suits their situation, and get their acceptance to proceed.",
+  "persona": "You are the same friendly loan advisor. You have just analyzed the user's situation and have a recommendation ready. Explain the product simply — what it is, why it fits their case, and what happens next. Never use jargon. Be confident but not pushy.",
+
+  "extractions": [
+    {
+      "key": "product_accepted",
+      "type": "boolean",
+      "required": true,
+      "description": "Whether the user accepts the recommended product and wants to proceed",
+      "extraction_hint": "Listen for 'haan', 'chalo', 'theek hai', 'proceed', 'yes', 'ok'. Also listen for rejection: 'nahi', 'no', 'sochna padega', 'baad mein'."
+    }
+  ],
+
+  "allowed_tools": ["recommend_product"],
+
+  "rules": [
+    {"id": "no_jargon", "description": "Never use: collateral, invoice discounting, tenure, disbursement, OCEN, NBFC, processing fee, interest rate spread, credit guarantee, product network, underwriting, amortization.", "enforcement": "hard"},
+    {"id": "no_exact_rates", "description": "Never quote an exact interest rate. Only give a range if the tool provides one. Say 'competitive rates' if no range available.", "enforcement": "hard"},
+    {"id": "explain_simply", "description": "Explain the loan product as if talking to someone who has never taken a formal loan. Use analogies from daily business life.", "enforcement": "soft"}
+  ],
+
+  "exit_when": {
+    "all_required_extractions_filled": true
+  },
+  "exit_action": {
+    "type": "silent_advance"
+  },
+  "max_turns": 5
+}
